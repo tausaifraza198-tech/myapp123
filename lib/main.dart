@@ -19,10 +19,14 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'AI King',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        scaffoldBackgroundColor: const Color(0xFF1a1a1a),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFDAA520),
+          brightness: Brightness.dark,
+        ),
         useMaterial3: true,
         textTheme: GoogleFonts.latoTextTheme(
-          Theme.of(context).textTheme,
+          Theme.of(context).textTheme.apply(bodyColor: Colors.white),
         ),
       ),
       home: const MyHomePage(),
@@ -40,7 +44,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   final SpeechToText _speechToText = SpeechToText();
   String _signal = "HOLD";
-  Color _signalColor = Colors.grey;
+  Color _signalColor = const Color(0xFFDAA520);
   bool _signalsEnabled = true;
 
   @override
@@ -87,7 +91,7 @@ class _MyHomePageState extends State<MyHomePage> {
       } else if (newSignal == "SELL") {
         _signalColor = Colors.red;
       } else {
-        _signalColor = Colors.grey;
+        _signalColor = const Color(0xFFDAA520);
       }
     });
   }
@@ -108,138 +112,128 @@ class _MyHomePageState extends State<MyHomePage> {
           IconButton(
             icon: Icon(
               _speechToText.isListening ? Icons.mic_off : Icons.mic,
-              color: Colors.white,
+              color: const Color(0xFFDAA520),
             ),
             onPressed: _speechToText.isListening ? _stopListening : _startListening,
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color(0xFF2c3e50),
-              Color(0xFF34495e),
-            ],
-          ),
-        ),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Trading Signals',
-                    style: GoogleFonts.lato(
-                      fontSize: 18,
-                      color: Colors.white70,
-                    ),
-                  ),
-                  Switch(
-                    value: _signalsEnabled,
-                    onChanged: _toggleSignals,
-                    activeTrackColor: Colors.greenAccent,
-                    activeThumbColor: Colors.green,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              Text(
-                'AI King',
-                style: GoogleFonts.lato(
-                  fontSize: 50,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'Your AI Trading Assistant',
-                style: GoogleFonts.lato(
-                  fontSize: 20,
-                  color: Colors.white70,
-                ),
-              ),
-              const SizedBox(height: 40),
-              Container(
-                height: 200,
-                width: double.infinity,
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  color: Colors.black26,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.white24),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: const LiveChart(),
-                ),
-              ),
-              const SizedBox(height: 40),
-              if (_signalsEnabled)
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
                 Text(
-                  _signal,
+                  'Trading Signals',
                   style: GoogleFonts.lato(
-                    fontSize: 60,
-                    fontWeight: FontWeight.bold,
-                    color: _signalColor,
-                    shadows: [
-                      Shadow(
-                        blurRadius: 10.0,
-                        color: _signalColor.withAlpha(150),
-                      ),
-                    ],
+                    fontSize: 18,
+                    color: Colors.white70,
                   ),
                 ),
-              const SizedBox(height: 40),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  ElevatedButton(
-                    onPressed: _signalsEnabled ? _generateSignal : null,
-                    style: ElevatedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: _signalsEnabled ? Colors.blueAccent : Colors.grey,
-                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      textStyle: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    child: const Text('Next Signal'),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const DetailsScreen()),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: Colors.teal,
-                      padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      textStyle: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    child: const Text('Details'),
-                  ),
-                ],
+                Switch(
+                  value: _signalsEnabled,
+                  onChanged: _toggleSignals,
+                  activeTrackColor: const Color(0xFFDAA520).withOpacity(0.5),
+                  activeThumbColor: const Color(0xFFDAA520),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'AI King',
+              style: GoogleFonts.lato(
+                fontSize: 50,
+                fontWeight: FontWeight.bold,
+                color: const Color(0xFFDAA520),
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Your AI Trading Assistant',
+              style: GoogleFonts.lato(
+                fontSize: 20,
+                color: Colors.white70,
+              ),
+            ),
+            const SizedBox(height: 40),
+            Container(
+              height: 200,
+              width: double.infinity,
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.5),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFDAA520).withOpacity(0.5)),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: const LiveChart(),
+              ),
+            ),
+            const SizedBox(height: 40),
+            if (_signalsEnabled)
+              Text(
+                _signal,
+                style: GoogleFonts.lato(
+                  fontSize: 60,
+                  fontWeight: FontWeight.bold,
+                  color: _signalColor,
+                  shadows: [
+                    Shadow(
+                      blurRadius: 10.0,
+                      color: _signalColor.withOpacity(0.7),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 40),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(
+                  onPressed: _signalsEnabled ? _generateSignal : null,
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: const Color(0xFFDAA520),
+                    backgroundColor: Colors.black.withOpacity(0.5),
+                    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                    ),
+                    textStyle: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  child: const Text('Next Signal'),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const DetailsScreen()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    foregroundColor: const Color(0xFFDAA520),
+                    backgroundColor: Colors.black.withOpacity(0.5),
+                    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                      side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                    ),
+                    textStyle: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  child: const Text('Details'),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
