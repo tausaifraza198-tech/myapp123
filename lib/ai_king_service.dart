@@ -1,6 +1,5 @@
 import 'dart:math';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:myapp/trading_knowledge_service.dart';
 
 class AiKingService {
   bool aiStatus = false;
