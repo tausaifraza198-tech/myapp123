@@ -1,7 +1,6 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:myapp/ai_king_service.dart';
 import 'package:myapp/details_screen.dart';
 import 'package:myapp/live_chart.dart';
 import 'package:myapp/profit_potential_card.dart';
@@ -44,6 +43,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   final SpeechToText _speechToText = SpeechToText();
+  final AiKingService _aiKingService = AiKingService();
   String _signal = "HOLD";
   Color _signalColor = const Color(0xFFDAA520);
   bool _signalsEnabled = true;
@@ -52,6 +52,13 @@ class _MyHomePageState extends State<MyHomePage> {
   void initState() {
     super.initState();
     _initSpeech();
+    _aiKingService.onAppOpen();
+  }
+
+  @override
+  void dispose() {
+    _aiKingService.onAppClose();
+    super.dispose();
   }
 
   void _initSpeech() async {
@@ -78,28 +85,22 @@ class _MyHomePageState extends State<MyHomePage> {
         context,
         MaterialPageRoute(builder: (context) => const DetailsScreen()),
       );
+    } else {
+      _aiKingService.voiceCommandReceived(command);
     }
   }
 
   void _generateSignal() {
     if (!_signalsEnabled) return;
-    final signals = ["BUY", "SELL", "HOLD"];
-    final newSignal = signals[Random().nextInt(signals.length)];
-    setState(() {
-      _signal = newSignal;
-      if (newSignal == "BUY") {
-        _signalColor = Colors.green;
-      } else if (newSignal == "SELL") {
-        _signalColor = Colors.red;
-      } else {
-        _signalColor = const Color(0xFFDAA520);
-      }
-    });
+    _aiKingService.runAiLoop();
+    // The AI service will now handle the signal generation and alerts.
+    // We can update the UI based on the service's state if needed.
   }
 
   void _toggleSignals(bool value) {
     setState(() {
       _signalsEnabled = value;
+      _aiKingService.toggleMasterSwitchManual(value);
     });
   }
 
