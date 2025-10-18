@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:firebase_ai/firebase_ai.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 class AiKingService {
@@ -82,15 +83,63 @@ class AiKingService {
     return {"BTC-USD": "Positive news about Bitcoin adoption."};
   }
 
+  Future<Map<String, dynamic>> aiSuggestion(
+      List<String> assetList,
+      List<Map<String, dynamic>> candleDataList,
+      List<String> newsList,
+      Map<String, dynamic> historicalPatterns) async {
+    final model = FirebaseVertexAI.instance.generativeModel(model: 'gemini-1.5-flash');
+
+    String? bestAsset;
+    double bestProfit = -double.infinity;
+    String action = "HOLD";
+
+    for (int i = 0; i < assetList.length; i++) {
+      final prompt = 'Based on the following data, should I BUY, SELL, or HOLD ${assetList[i]}?\n'
+          'Candle Data: ${candleDataList[i]}\n'
+          'News: ${newsList[i]}\n'
+          'Historical Patterns: ${historicalPatterns.toString()}\n';
+
+      final response = await model.generateContent([Content.text(prompt)]);
+      final profit = predictProfit(
+          assetList[i], candleDataList[i], newsList[i], historicalPatterns);
+
+      if (response.text != null) {
+        if (response.text!.contains("BUY")) {
+          action = "BUY";
+        } else if (response.text!.contains("SELL")) {
+          action = "SELL";
+        } else {
+          action = "HOLD";
+        }
+      }
+
+      if (profit > bestProfit) {
+        bestProfit = profit;
+        bestAsset = assetList[i];
+      }
+    }
+
+    return {
+      "asset": bestAsset,
+      "expected_profit": bestProfit,
+      "action": action
+    };
+  }
+
   double predictProfit(String asset, Map<String, dynamic> candleData, String news,
       Map<String, dynamic> historicalPatterns) {
     speak("Studying market data and applying trading knowledge.");
-    final trendScore = candleData["length"] * (candleData["direction"] == "bullish" ? 1 : -1);
+    final trendScore =
+        candleData["length"] * (candleData["direction"] == "bullish" ? 1 : -1);
     final newsScore = analyzeNewsSentiment(news);
     final historyScore = matchHistoricalPatterns(candleData, historicalPatterns);
     final technicalScore = analyzeTechnicalIndicators();
 
-    return trendScore * 0.4 + newsScore * 0.2 + historyScore * 0.2 + technicalScore * 0.2;
+    return trendScore * 0.4 +
+        newsScore * 0.2 +
+        historyScore * 0.2 +
+        technicalScore * 0.2;
   }
 
   double analyzeNewsSentiment(String news) {
@@ -109,35 +158,6 @@ class AiKingService {
     return 0.3;
   }
 
-  Map<String, dynamic> aiSuggestion(List<String> assetList,
-      List<Map<String, dynamic>> candleDataList, List<String> newsList,
-      Map<String, dynamic> historicalPatterns) {
-    String? bestAsset;
-    double bestProfit = -double.infinity;
-
-    for (int i = 0; i < assetList.length; i++) {
-      final profit = predictProfit(
-          assetList[i], candleDataList[i], newsList[i], historicalPatterns);
-      if (profit > bestProfit) {
-        bestProfit = profit;
-        bestAsset = assetList[i];
-      }
-    }
-
-    String action = "HOLD";
-    if (bestProfit > 0.3) {
-      action = "BUY";
-    } else if (bestProfit < -0.3) {
-      action = "SELL";
-    }
-
-    return {
-      "asset": bestAsset,
-      "expected_profit": bestProfit,
-      "action": action
-    };
-  }
-
   void executePaperTrade(String action, String asset) {
     speak("Executing paper trade: $action $asset");
   }
@@ -150,7 +170,7 @@ class AiKingService {
 
   void stopAllTasks() {}
 
-  Map<String, dynamic>? runAiLoop() {
+  Future<Map<String, dynamic>?> runAiLoop() async {
     if (!aiStatus) return null;
 
     final realTimeData = getRealTimeData();
@@ -164,14 +184,14 @@ class AiKingService {
         .toList();
     final newsList = assetList.map<String>((a) => latestNews[a]).toList();
 
-    final suggestion = aiSuggestion(
+    final suggestion = await aiSuggestion(
         assetList, candleDataList, newsList, historicalPatterns);
-    
+
     if (suggestion['action'] == 'BUY' || suggestion['action'] == 'SELL') {
       alertUser(suggestion);
       executePaperTrade(suggestion['action'], suggestion['asset']);
     }
-    
+
     return suggestion;
   }
 

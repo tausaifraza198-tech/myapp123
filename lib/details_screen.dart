@@ -1,8 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class DetailsScreen extends StatelessWidget {
+class DetailsScreen extends StatefulWidget {
   const DetailsScreen({super.key});
+
+  @override
+  State<DetailsScreen> createState() => _DetailsScreenState();
+}
+
+class _DetailsScreenState extends State<DetailsScreen> {
+  final FlutterTts _flutterTts = FlutterTts();
+
+  void _speak(String text) async {
+    await _flutterTts.speak(text);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +82,13 @@ class DetailsScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          _speak("Hello! This is a test of the text-to-speech functionality.");
+        },
+        backgroundColor: const Color(0xFFDAA520),
+        child: const Icon(Icons.volume_up),
       ),
     );
   }
