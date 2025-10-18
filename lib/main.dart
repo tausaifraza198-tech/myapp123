@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:myapp/details_screen.dart';
 import 'package:myapp/live_chart.dart';
+import 'package:myapp/profit_potential_card.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
@@ -118,122 +119,132 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ],
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Row(
+      body: SingleChildScrollView(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 20.0),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Trading Signals',
-                  style: GoogleFonts.lato(
-                    fontSize: 18,
-                    color: Colors.white70,
-                  ),
-                ),
-                Switch(
-                  value: _signalsEnabled,
-                  onChanged: _toggleSignals,
-                  activeTrackColor: const Color(0xFFDAA520).withOpacity(0.5),
-                  activeThumbColor: const Color(0xFFDAA520),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'AI King',
-              style: GoogleFonts.lato(
-                fontSize: 50,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xFFDAA520),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              'Your AI Trading Assistant',
-              style: GoogleFonts.lato(
-                fontSize: 20,
-                color: Colors.white70,
-              ),
-            ),
-            const SizedBox(height: 40),
-            Container(
-              height: 200,
-              width: double.infinity,
-              margin: const EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.5),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFDAA520).withOpacity(0.5)),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: const LiveChart(),
-              ),
-            ),
-            const SizedBox(height: 40),
-            if (_signalsEnabled)
-              Text(
-                _signal,
-                style: GoogleFonts.lato(
-                  fontSize: 60,
-                  fontWeight: FontWeight.bold,
-                  color: _signalColor,
-                  shadows: [
-                    Shadow(
-                      blurRadius: 10.0,
-                      color: _signalColor.withOpacity(0.7),
+              children: <Widget>[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Trading Signals',
+                      style: GoogleFonts.lato(
+                        fontSize: 18,
+                        color: Colors.white70,
+                      ),
+                    ),
+                    Switch(
+                      value: _signalsEnabled,
+                      onChanged: _toggleSignals,
+                      activeTrackColor: const Color(0xFFDAA520).withOpacity(0.5),
+                      activeThumbColor: const Color(0xFFDAA520),
                     ),
                   ],
                 ),
-              ),
-            const SizedBox(height: 40),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                ElevatedButton(
-                  onPressed: _signalsEnabled ? _generateSignal : null,
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: const Color(0xFFDAA520),
-                    backgroundColor: Colors.black.withOpacity(0.5),
-                    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                      side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
-                    ),
-                    textStyle: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                const SizedBox(height: 20),
+                Text(
+                  'AI King',
+                  style: GoogleFonts.lato(
+                    fontSize: 50,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFFDAA520),
                   ),
-                  child: const Text('Next Signal'),
                 ),
-                ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const DetailsScreen()),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: const Color(0xFFDAA520),
-                    backgroundColor: Colors.black.withOpacity(0.5),
-                    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                      side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
-                    ),
-                    textStyle: const TextStyle(
-                      fontSize: 20,
+                const SizedBox(height: 10),
+                Text(
+                  'Your AI Trading Assistant',
+                  style: GoogleFonts.lato(
+                    fontSize: 20,
+                    color: Colors.white70,
+                  ),
+                ),
+                const SizedBox(height: 40),
+                Container(
+                  height: 200,
+                  width: double.infinity,
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: const LiveChart(),
+                  ),
+                ),
+                const SizedBox(height: 40),
+                if (_signalsEnabled)
+                  Text(
+                    _signal,
+                    style: GoogleFonts.lato(
+                      fontSize: 60,
                       fontWeight: FontWeight.bold,
+                      color: _signalColor,
+                      shadows: [
+                        Shadow(
+                          blurRadius: 10.0,
+                          color: _signalColor.withOpacity(0.7),
+                        ),
+                      ],
                     ),
                   ),
-                  child: const Text('Details'),
+                const SizedBox(height: 40),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton(
+                      onPressed: _signalsEnabled ? _generateSignal : null,
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: const Color(0xFFDAA520),
+                        backgroundColor: Colors.black.withOpacity(0.5),
+                        padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                          side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                        ),
+                        textStyle: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      child: const Text('Next Signal'),
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const DetailsScreen()),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: const Color(0xFFDAA520),
+                        backgroundColor: Colors.black.withOpacity(0.5),
+                        padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                          side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                        ),
+                        textStyle: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      child: const Text('Details'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 40),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.0),
+                  child: ProfitPotentialCard(),
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );
