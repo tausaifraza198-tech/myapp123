@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -21,10 +20,10 @@ class ProfitPotentialCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.monetization_on, color: Colors.amber.shade600, size: 32),
+                Icon(Icons.memory, color: Colors.amber.shade600, size: 32),
                 const SizedBox(width: 12),
                 Text(
-                  'Profit Potential',
+                  'How AI King Works',
                   style: GoogleFonts.oswald(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -33,27 +32,65 @@ class ProfitPotentialCard extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 20),
+            _buildStep('1', 'Candle Analysis',
+                'Analyzes candlestick patterns to determine market direction and strength.'),
             const SizedBox(height: 16),
-            Text(
-              'AI King is a paper-trading simulator that reads signals and provides voice alerts. It is designed to help you practice your trading strategies without risking real money.',
-              style: GoogleFonts.roboto(
-                fontSize: 16,
-                color: Colors.white70,
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'IMPORTANT: This does NOT place real trades. Replace place_order_api() with exchange code only after thorough testing and with manual confirmation + secure key storage.',
-              style: GoogleFonts.roboto(
-                fontSize: 14,
-                color: Colors.amber.shade600,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
+            _buildStep('2', 'Real-Time Data Fetch',
+                'Connects to a real-time data feed to get the latest market information.'),
+            const SizedBox(height: 16),
+            _buildStep('3', 'Profit Prediction',
+                'Predicts potential profit based on trend, news, and historical data.'),
+            const SizedBox(height: 16),
+            _buildStep('4', 'AI Suggestion',
+                'Provides a clear BUY, SELL, or HOLD recommendation.'),
+            const SizedBox(height: 16),
+            _buildStep('5', 'Voice & Manual Execution',
+                'Alerts you with a voice command and awaits your manual confirmation to execute the trade.'),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildStep(String step, String title, String description) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '$step.',
+          style: GoogleFonts.oswald(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Colors.amber.shade600,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: GoogleFonts.roboto(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                description,
+                style: GoogleFonts.roboto(
+                  fontSize: 14,
+                  color: Colors.white70,
+                  height: 1.4,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
