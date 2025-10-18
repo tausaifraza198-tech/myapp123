@@ -5,7 +5,8 @@ import 'package:myapp/trading_knowledge_service.dart';
 class AiKingService {
   bool aiStatus = false;
   bool appOpen = false;
-  double FlutterTts _flutterTts = FlutterTts;
+  final FlutterTts _flutterTts = FlutterTts();
+  double prevCandleLength = 0.0;
 
   void speak(String text) async {
     await _flutterTts.speak(text);

@@ -57,7 +57,14 @@ class _LiveChartState extends State<LiveChart> {
             dotData: const FlDotData(show: false),
             belowBarData: BarAreaData(
               show: true,
-              color: Colors.greenAccent.withOpacity(0.3),
+              gradient: LinearGradient(
+                colors: [
+                  Colors.greenAccent.withOpacity(0.3),
+                  Colors.greenAccent.withOpacity(0.0),
+                ],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
             ),
           ),
         ],
