@@ -17,10 +17,6 @@ dependencies:
   flutter_tts: ^4.2.3
   firebase_core: ^4.2.0
   firebase_ai: ^3.4.0
-  characters: ^1.4.0
-  material_color_utilities: ^0.11.1
-  meta: ^1.16.0
-  test_api: ^0.7.6
 
 dev_dependencies:
   flutter_test:

@@ -4,11 +4,28 @@ import 'package:myapp/ai_king_service.dart';
 import 'package:myapp/details_screen.dart';
 import 'package:myapp/live_chart.dart';
 import 'package:myapp/profit_potential_card.dart';
+import 'package:provider/provider.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => ThemeProvider(),
+      child: const MyApp(),
+    ),
+  );
+}
+
+class ThemeProvider with ChangeNotifier {
+  ThemeMode _themeMode = ThemeMode.dark;
+
+  ThemeMode get themeMode => _themeMode;
+
+  void toggleTheme() {
+    _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    notifyListeners();
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -16,20 +33,36 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'AI King',
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFF1a1a1a),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFDAA520),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-        textTheme: GoogleFonts.latoTextTheme(
-          Theme.of(context).textTheme.apply(bodyColor: Colors.white),
-        ),
-      ),
-      home: const MyHomePage(),
+    return Consumer<ThemeProvider>(
+      builder: (context, themeProvider, child) {
+        return MaterialApp(
+          title: 'AI King',
+          theme: ThemeData(
+            scaffoldBackgroundColor: const Color(0xFFf0f0f0),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFFDAA520),
+              brightness: Brightness.light,
+            ),
+            useMaterial3: true,
+            textTheme: GoogleFonts.latoTextTheme(
+              Theme.of(context).textTheme.apply(bodyColor: Colors.black),
+            ),
+          ),
+          darkTheme: ThemeData(
+            scaffoldBackgroundColor: const Color(0xFF1a1a1a),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFFDAA520),
+              brightness: Brightness.dark,
+            ),
+            useMaterial3: true,
+            textTheme: GoogleFonts.latoTextTheme(
+              Theme.of(context).textTheme.apply(bodyColor: Colors.white),
+            ),
+          ),
+          themeMode: themeProvider.themeMode,
+          home: const MyHomePage(),
+        );
+      },
     );
   }
 }
@@ -113,11 +146,23 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final themeProvider = Provider.of<ThemeProvider>(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+          IconButton(
+            icon: Icon(
+              themeProvider.themeMode == ThemeMode.dark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+              color: const Color(0xFFDAA520),
+            ),
+            onPressed: () {
+              themeProvider.toggleTheme();
+            },
+          ),
           IconButton(
             icon: Icon(
               _speechToText.isListening ? Icons.mic_off : Icons.mic,
@@ -141,7 +186,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       'Trading Bot',
                       style: GoogleFonts.lato(
                         fontSize: 18,
-                        color: Colors.white70,
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                     Switch(
@@ -174,7 +219,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   'Your AI Trading Assistant',
                   style: GoogleFonts.lato(
                     fontSize: 20,
-                    color: Colors.white70,
+                    color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7),
                   ),
                 ),
                 const SizedBox(height: 40),
@@ -183,7 +228,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   width: double.infinity,
                   margin: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
-                    color: Colors.black.withAlpha(128),
+                    color: Theme.of(context).colorScheme.surface.withAlpha(128),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: const Color(0xFFDAA520).withAlpha(128)),
                   ),
@@ -216,7 +261,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       onPressed: _generateSignal,
                       style: ElevatedButton.styleFrom(
                         foregroundColor: const Color(0xFFDAA520),
-                        backgroundColor: Colors.black.withAlpha(128),
+                        backgroundColor: Theme.of(context).colorScheme.surface.withAlpha(128),
                         padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),
@@ -238,7 +283,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       },
                       style: ElevatedButton.styleFrom(
                         foregroundColor: const Color(0xFFDAA520),
-                        backgroundColor: Colors.black.withAlpha(128),
+                        backgroundColor: Theme.of(context).colorScheme.surface.withAlpha(128),
                         padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),

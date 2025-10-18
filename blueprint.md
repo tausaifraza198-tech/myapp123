@@ -1,33 +1,26 @@
-# AI King Trading Companion
+# AI King Trading Bot
 
 ## Overview
 
-The AI King Trading Companion is a powerful and intuitive application designed to provide users with a comprehensive set of tools for trading in the stock market. The app leverages the power of AI to analyze market data, provide real-time insights, and help users make informed decisions.
+This application is a Flutter-based mobile app that simulates a trading bot, called "AI King." The app will provide real-time data, AI-powered trading suggestions, and a simple interface for users to interact with the bot.
+
+## Style and Design
+
+The app will have a modern, dark theme with a focus on data visualization. The primary colors will be dark blue, and green, with white text for readability. The layout will be clean and intuitive, with a main dashboard displaying the most important information.
 
 ## Features
 
-* **Real-time Market Data**: The app provides real-time market data, including stock prices, charts, and news.
-* **AI-Powered Insights**: The app uses AI to analyze market data and provide users with real-time insights and recommendations.
-* **Voice Commands**: The app supports voice commands, allowing users to interact with the app using their voice.
-* **Portfolio Management**: The app allows users to manage their portfolios, track their investments, and monitor their performance.
-
-### Dependencies
-
-* `flutter`
-* `cupertino_icons`
-* `google_fonts`
-* `speech_to_text`
-* `fl_chart`
-* `provider`
-* `flutter_tts`
-* `firebase_core`
-* `firebase_ai`
-* `flutter_lints`
+*   **Real-time Data:** The app will display real-time cryptocurrency data, including price charts and news.
+*   **AI-Powered Suggestions:** An AI service will analyze market data and provide trading suggestions (BUY, SELL, HOLD).
+*   **Voice Commands:** Users will be able to interact with the bot using voice commands.
+*   **Paper Trading:** The app will simulate trades, allowing users to test the bot's performance without risking real money.
+*   **Theme Toggle:** Users will be able to switch between a light and dark theme.
 
 ## Plan
 
-* **DONE** Run `flutter pub upgrade --major-versions` to ensure all dependencies are at their latest compatible versions.
-* **DONE** Run `flutter pub upgrade` to ensure all dependencies are at their latest compatible versions.
-* Manually update the remaining outdated packages: `characters`, `material_color_utilities`, `meta`, and `test_api`.
-* Analyze the project for any errors or warnings.
-* Review the project structure and files to ensure everything is in order.
+1.  **Project Setup:** Create a new Flutter project and configure the necessary dependencies.
+2.  **UI/UX Design:** Design and implement the user interface, including the main dashboard, charts, and settings screen.
+3.  **AI Service:** Implement the AI service that analyzes market data and generates trading suggestions.
+4.  **Voice Integration:** Integrate voice recognition to allow users to control the bot with their voice.
+5.  **Firebase Integration:** Use Firebase for real-time data and other backend services.
+6.  **Testing:** Write unit and widget tests to ensure the app is working correctly.
