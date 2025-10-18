@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:myapp/main.dart';
 
 class ProfitPotentialCard extends StatelessWidget {
-  const ProfitPotentialCard({super.key});
+  final double profit;
+
+  const ProfitPotentialCard({super.key, required this.profit});
 
   @override
   Widget build(BuildContext context) {
+    final isPositive = profit >= 0;
+    final profitColor = isPositive ? Colors.greenAccent : Colors.redAccent;
+
     return Card(
       elevation: 8,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.amber.shade600, width: 1),
+        side: BorderSide(color: royalGold.withOpacity(0.5), width: 1),
       ),
-      color: Colors.grey[900],
+      color: elegantBlack.withOpacity(0.5),
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
@@ -20,77 +26,50 @@ class ProfitPotentialCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.memory, color: Colors.amber.shade600, size: 32),
+                const Icon(Icons.show_chart, color: royalGold, size: 32),
                 const SizedBox(width: 12),
                 Text(
-                  'How AI King Works',
+                  'Profit Potential',
                   style: GoogleFonts.oswald(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: royalGold,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 20),
-            _buildStep('1', 'Candle Analysis',
-                'Analyzes candlestick patterns to determine market direction and strength.'),
-            const SizedBox(height: 16),
-            _buildStep('2', 'Real-Time Data Fetch',
-                'Connects to a real-time data feed to get the latest market information.'),
-            const SizedBox(height: 16),
-            _buildStep('3', 'Profit Prediction',
-                'Predicts potential profit based on trend, news, and historical data.'),
-            const SizedBox(height: 16),
-            _buildStep('4', 'AI Suggestion',
-                'Provides a clear BUY, SELL, or HOLD recommendation.'),
-            const SizedBox(height: 16),
-            _buildStep('5', 'Voice & Manual Execution',
-                'Alerts you with a voice command and awaits your manual confirmation to execute the trade.'),
+            Center(
+              child: Column(
+                children: [
+                  Text(
+                    '${profit.toStringAsFixed(2)}%',
+                    style: GoogleFonts.lato(
+                      fontSize: 48,
+                      fontWeight: FontWeight.bold,
+                      color: profitColor,
+                      shadows: [
+                        Shadow(
+                          blurRadius: 10.0,
+                          color: profitColor.withOpacity(0.7),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    isPositive ? 'Potential Gain' : 'Potential Loss',
+                    style: GoogleFonts.roboto(
+                      fontSize: 18,
+                      color: Colors.white.withOpacity(0.7),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildStep(String step, String title, String description) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '$step.',
-          style: GoogleFonts.oswald(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.amber.shade600,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: GoogleFonts.roboto(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                description,
-                style: GoogleFonts.roboto(
-                  fontSize: 14,
-                  color: Colors.white70,
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }
