@@ -13,7 +13,7 @@ This document outlines the plan for creating a trading assistant app called "AI 
     *   **Details Screen:** Shows a comprehensive description of AI King's features and capabilities.
 *   **UI Components:**
     *   **On/Off Switch:** A toggle switch to enable or disable the trading signals.
-    *   **Trading Chart Placeholder:** A visual placeholder for a trading chart.
+    *   **Trading Chart Image:** A network image displaying a trading chart.
     *   **Dynamic Signal:** A prominent display showing the current trading signal with corresponding colors.
     *   **Interactive Buttons:** 
         *   A "Next Signal" button (disabled when signals are off).
@@ -23,13 +23,11 @@ This document outlines the plan for creating a trading assistant app called "AI 
 
 ## Current Plan
 
-### 1. Add On/Off Switch for Trading Signals
+### 1. Replace Placeholder with Network Image
 
-*   **Update `lib/main.dart`:**
-    *   Introduce a boolean state variable `_signalsEnabled` to track the switch's state.
-    *   Add a `Switch` widget to the UI to control this state.
-    *   Conditionally display the trading signal and enable the "Next Signal" button based on the value of `_signalsEnabled`.
-    *   When the switch is off, the signal text will be hidden, and the button will be disabled.
+*   **Update `pubspec.yaml`:** Correct the typo from `lutter:` to `flutter:` and ensure the assets directory is correctly listed.
+*   **Create Assets Directory:** Create the `assets/images/` directory.
+*   **Update `lib/main.dart`:** Replace the placeholder `Container` with an `Image.network` widget to display a trading chart from a URL.
 
 ### 2. Code Quality
 
