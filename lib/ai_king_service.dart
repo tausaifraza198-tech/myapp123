@@ -161,7 +161,7 @@ class AiKingService {
     // This would be a real implementation of a background task
   }
 
-  void runAiLoop() {
+  Map<String, dynamic> runAiLoop() {
     final realTimeData = getRealTimeData();
     final latestCandles = realTimeData["latest_candles"];
     final latestNews = realTimeData["news"];
@@ -176,5 +176,6 @@ class AiKingService {
     final suggestion = aiSuggestion(
         assetList, candleDataList, newsList, historicalPatterns);
     alertUser(suggestion);
+    return suggestion;
   }
 }
