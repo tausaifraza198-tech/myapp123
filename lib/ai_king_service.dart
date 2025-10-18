@@ -6,7 +6,6 @@ class AiKingService {
   bool aiStatus = false;
   bool appOpen = false;
   double FlutterTts _flutterTts = FlutterTts;
-  final TradingKnowledgeService _knowledgeService = TradingKnowledgeService();
 
   void speak(String text) async {
     await _flutterTts.speak(text);

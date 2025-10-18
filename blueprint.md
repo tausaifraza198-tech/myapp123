@@ -26,6 +26,8 @@ The AI King Trading Companion is a powerful and intuitive application designed t
 
 ## Plan
 
-* Run `flutter pub upgrade` to ensure all dependencies are at their latest compatible versions.
+* **DONE** Run `flutter pub upgrade --major-versions` to ensure all dependencies are at their latest compatible versions.
+* **DONE** Run `flutter pub upgrade` to ensure all dependencies are at their latest compatible versions.
+* Manually update the remaining outdated packages: `characters`, `material_color_utilities`, `meta`, and `test_api`.
 * Analyze the project for any errors or warnings.
 * Review the project structure and files to ensure everything is in order.
