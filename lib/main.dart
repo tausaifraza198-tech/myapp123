@@ -46,7 +46,6 @@ class _MyHomePageState extends State<MyHomePage> {
   final AiKingService _aiKingService = AiKingService();
   String _signal = "HOLD";
   Color _signalColor = const Color(0xFFDAA520);
-  bool _signalsEnabled = true;
 
   @override
   void initState() {
@@ -91,15 +90,23 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   void _generateSignal() {
-    if (!_signalsEnabled) return;
-    _aiKingService.runAiLoop();
-    // The AI service will now handle the signal generation and alerts.
-    // We can update the UI based on the service's state if needed.
+    final suggestion = _aiKingService.runAiLoop();
+    if (suggestion != null) {
+      setState(() {
+        _signal = suggestion['action'];
+        if (_signal == "BUY") {
+          _signalColor = Colors.green;
+        } else if (_signal == "SELL") {
+          _signalColor = Colors.red;
+        } else {
+          _signalColor = const Color(0xFFDAA520);
+        }
+      });
+    }
   }
 
-  void _toggleSignals(bool value) {
+  void _toggleBot(bool value) {
     setState(() {
-      _signalsEnabled = value;
       _aiKingService.toggleMasterSwitchManual(value);
     });
   }
@@ -131,19 +138,27 @@ class _MyHomePageState extends State<MyHomePage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'Trading Signals',
+                      'Trading Bot',
                       style: GoogleFonts.lato(
                         fontSize: 18,
                         color: Colors.white70,
                       ),
                     ),
                     Switch(
-                      value: _signalsEnabled,
-                      onChanged: _toggleSignals,
-                      activeTrackColor: const Color(0xFFDAA520).withOpacity(0.5),
+                      value: _aiKingService.aiStatus,
+                      onChanged: _toggleBot,
+                      activeTrackColor: const Color(0xFFDAA520).withAlpha(128),
                       activeThumbColor: const Color(0xFFDAA520),
                     ),
                   ],
+                ),
+                Text(
+                  _aiKingService.aiStatus ? 'Active' : 'Inactive',
+                  style: GoogleFonts.lato(
+                    fontSize: 16,
+                    color: _aiKingService.aiStatus ? Colors.green : Colors.red,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Text(
@@ -168,9 +183,9 @@ class _MyHomePageState extends State<MyHomePage> {
                   width: double.infinity,
                   margin: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
+                    color: Colors.black.withAlpha(128),
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                    border: Border.all(color: const Color(0xFFDAA520).withAlpha(128)),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(10),
@@ -178,7 +193,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   ),
                 ),
                 const SizedBox(height: 40),
-                if (_signalsEnabled)
+                if (_aiKingService.aiStatus)
                   Text(
                     _signal,
                     style: GoogleFonts.lato(
@@ -188,7 +203,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       shadows: [
                         Shadow(
                           blurRadius: 10.0,
-                          color: _signalColor.withOpacity(0.7),
+                          color: _signalColor.withAlpha(178),
                         ),
                       ],
                     ),
@@ -198,14 +213,14 @@ class _MyHomePageState extends State<MyHomePage> {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     ElevatedButton(
-                      onPressed: _signalsEnabled ? _generateSignal : null,
+                      onPressed: _generateSignal,
                       style: ElevatedButton.styleFrom(
                         foregroundColor: const Color(0xFFDAA520),
-                        backgroundColor: Colors.black.withOpacity(0.5),
+                        backgroundColor: Colors.black.withAlpha(128),
                         padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),
-                          side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                          side: BorderSide(color: const Color(0xFFDAA520).withAlpha(128)),
                         ),
                         textStyle: const TextStyle(
                           fontSize: 20,
@@ -223,11 +238,11 @@ class _MyHomePageState extends State<MyHomePage> {
                       },
                       style: ElevatedButton.styleFrom(
                         foregroundColor: const Color(0xFFDAA520),
-                        backgroundColor: Colors.black.withOpacity(0.5),
+                        backgroundColor: Colors.black.withAlpha(128),
                         padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),
-                          side: BorderSide(color: const Color(0xFFDAA520).withOpacity(0.5)),
+                          side: BorderSide(color: const Color(0xFFDAA520).withAlpha(128)),
                         ),
                         textStyle: const TextStyle(
                           fontSize: 20,

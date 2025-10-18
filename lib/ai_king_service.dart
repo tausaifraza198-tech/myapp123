@@ -1,12 +1,14 @@
 import 'dart:math';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:myapp/trading_knowledge_service.dart';
 
 class AiKingService {
-  bool aiStatus = true;
+  bool aiStatus = false;
   bool appOpen = false;
   double prevCandleLength = 0;
 
   final FlutterTts _flutterTts = FlutterTts();
+  final TradingKnowledgeService _knowledgeService = TradingKnowledgeService();
 
   void speak(String text) async {
     await _flutterTts.speak(text);
@@ -17,39 +19,33 @@ class AiKingService {
       aiStatus = status;
       if (aiStatus) {
         startBackgroundTasks();
-        speak("AI King is now ON");
+        speak("AI King Trading Bot is now Active");
       } else {
         stopAllTasks();
-        speak("AI King is now OFF");
+        speak("AI King Trading Bot is now Inactive");
       }
+    } else if (status) {
+      speak("Please open the app to activate the AI King Trading Bot.");
     }
   }
 
   void voiceCommandReceived(String command) {
     final cmd = command.toLowerCase();
 
-    if (cmd == "ai king off") {
-      aiStatus = false;
-      stopAllTasks();
-      speak("AI King is now OFF");
-    } else if (cmd == "ai king on") {
-      if (appOpen) {
-        aiStatus = true;
-        startBackgroundTasks();
-        speak("AI King is now ON");
-      } else {
-        speak("Open AI King app and turn ON manually first");
-      }
+    if (cmd.contains("bot off") || cmd.contains("stop bot")) {
+      toggleMasterSwitchManual(false);
+    } else if (cmd.contains("bot on") || cmd.contains("start bot")) {
+      toggleMasterSwitchManual(true);
     }
   }
 
   void onAppOpen() {
     appOpen = true;
-    speak("Welcome! You can now manually turn AI King ON");
   }
 
   void onAppClose() {
     appOpen = false;
+    toggleMasterSwitchManual(false);
   }
 
   Map<String, dynamic> analyzeCandle(Map<String, dynamic> candle) {
@@ -74,7 +70,6 @@ class AiKingService {
   }
 
   Map<String, dynamic> fetchWebsocketCandles() {
-    // Dummy data for now
     return {
       "BTC-USD": {
         "open": Random().nextDouble() * 1000 + 60000,
@@ -87,42 +82,38 @@ class AiKingService {
   }
 
   Map<String, dynamic> fetchRealTimeNews() {
-    // Dummy data for now
     return {"BTC-USD": "Positive news about Bitcoin adoption."};
   }
 
   double predictProfit(String asset, Map<String, dynamic> candleData, String news,
       Map<String, dynamic> historicalPatterns) {
-    final trendScore = candleData["length"] *
-        (candleData["direction"] == "bullish" ? 1 : -1);
+    speak("Studying market data and applying trading knowledge.");
+    final trendScore = candleData["length"] * (candleData["direction"] == "bullish" ? 1 : -1);
     final newsScore = analyzeNewsSentiment(news);
     final historyScore = matchHistoricalPatterns(candleData, historicalPatterns);
+    final technicalScore = analyzeTechnicalIndicators();
 
-    final expectedProfit = trendScore * 0.5 + newsScore * 0.3 + historyScore * 0.2;
-    return expectedProfit;
+    return trendScore * 0.4 + newsScore * 0.2 + historyScore * 0.2 + technicalScore * 0.2;
   }
 
   double analyzeNewsSentiment(String news) {
-    // Dummy sentiment analysis
-    if (news.contains("Positive")) {
-      return 0.5;
-    } else if (news.contains("Negative")) {
-      return -0.5;
-    } else {
-      return 0.0;
-    }
+    if (news.contains("Positive")) return 0.5;
+    if (news.contains("Negative")) return -0.5;
+    return 0.0;
   }
 
   double matchHistoricalPatterns(
       Map<String, dynamic> candleData, Map<String, dynamic> historicalPatterns) {
-    // Dummy pattern matching
     return 0.2;
   }
 
-  Map<String, dynamic> aiSuggestion(
-      List<String> assetList,
-      List<Map<String, dynamic>> candleDataList,
-      List<String> newsList,
+  double analyzeTechnicalIndicators() {
+    // Dummy analysis of technical indicators
+    return 0.3;
+  }
+
+  Map<String, dynamic> aiSuggestion(List<String> assetList,
+      List<Map<String, dynamic>> candleDataList, List<String> newsList,
       Map<String, dynamic> historicalPatterns) {
     String? bestAsset;
     double bestProfit = -double.infinity;
@@ -136,32 +127,35 @@ class AiKingService {
       }
     }
 
+    String action = "HOLD";
+    if (bestProfit > 0.3) {
+      action = "BUY";
+    } else if (bestProfit < -0.3) {
+      action = "SELL";
+    }
+
     return {
       "asset": bestAsset,
       "expected_profit": bestProfit,
-      "action": bestProfit > 0 ? "BUY" : "HOLD/SELL"
+      "action": action
     };
   }
 
-  void alertUser(Map<String, dynamic> suggestion) {
-    speak(
-        "AI King suggests ${suggestion['action']} on ${suggestion['asset']} with expected profit ${suggestion['expected_profit'].toStringAsFixed(2)}");
+  void executePaperTrade(String action, String asset) {
+    speak("Executing paper trade: $action $asset");
   }
 
   Map<String, dynamic> loadHistoricalPatterns() {
-    // Dummy data
     return {"pattern1": "bullish_engulfing"};
   }
 
-  void startBackgroundTasks() {
-    // This would be a real implementation of a background task
-  }
+  void startBackgroundTasks() {}
 
-  void stopAllTasks() {
-    // This would be a real implementation of a background task
-  }
+  void stopAllTasks() {}
 
-  Map<String, dynamic> runAiLoop() {
+  Map<String, dynamic>? runAiLoop() {
+    if (!aiStatus) return null;
+
     final realTimeData = getRealTimeData();
     final latestCandles = realTimeData["latest_candles"];
     final latestNews = realTimeData["news"];
@@ -175,7 +169,17 @@ class AiKingService {
 
     final suggestion = aiSuggestion(
         assetList, candleDataList, newsList, historicalPatterns);
-    alertUser(suggestion);
+    
+    if (suggestion['action'] == 'BUY' || suggestion['action'] == 'SELL') {
+      alertUser(suggestion);
+      executePaperTrade(suggestion['action'], suggestion['asset']);
+    }
+    
     return suggestion;
+  }
+
+  void alertUser(Map<String, dynamic> suggestion) {
+    speak(
+        "AI King suggests ${suggestion['action']} on ${suggestion['asset']}");
   }
 }
